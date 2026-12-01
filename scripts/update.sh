@@ -104,7 +104,7 @@ cask "anastro-desktop" do
   desc "Desktop app for Anastro clusters"
   homepage "https://anastro.dev"
 
-  depends_on macos: ">= :ventura"
+  depends_on macos: :ventura
 
   app "Anastro.app"
 
