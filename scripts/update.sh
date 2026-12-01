@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Points Formula/anastro.rb (anastroctl) and Casks/anastro-desktop.rb (the
+# Points Formula/anastroctl.rb and Casks/anastro-desktop.rb (the
 # desktop app) at the newest leftshiftlabs/anastro release that ships their
 # files. Every file must carry a build provenance attestation from that repo's
 # release workflow at the release's tag, so the tap only ever installs what
@@ -7,7 +7,7 @@
 set -euo pipefail
 shopt -s inherit_errexit
 upstream=leftshiftlabs/anastro
-formula=Formula/anastro.rb
+formula=Formula/anastroctl.rb
 cask=Casks/anastro-desktop.rb
 
 tag=$(gh release view --repo "$upstream" --json tagName --jq .tagName)
@@ -47,7 +47,7 @@ update_formula() {
   done
   local url="https://github.com/$upstream/releases/download/$tag/anastroctl-$version"
   cat >"$formula" <<RUBY
-class Anastro < Formula
+class Anastroctl < Formula
   desc "Command-line client for Anastro clusters"
   homepage "https://anastro.dev"
   version "$version"
