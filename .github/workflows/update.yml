@@ -25,9 +25,10 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
       - run: |
-          if git diff --quiet; then exit 0; fi
-          version=$(sed -n 's/^  version "\(.*\)"$/\1/p' Formula/anastro.rb)
+          git add Formula Casks
+          if git diff --cached --quiet; then exit 0; fi
+          version=$(git diff --cached | sed -n 's/^+  version "\(.*\)"$/\1/p' | sed -n 1p)
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git commit -am "anastro $version"
+          git commit -m "anastro $version"
           git push
